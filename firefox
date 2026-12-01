@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+export WAYLAND_DISPLAY="way-secure/firefox/wayland"
+
+cd /tmp && landrun \
+ --rox /usr/bin/firefox,/usr/lib \
+ --ro /usr/share,/etc/fonts,/etc/resolv.conf \
+ --rw /tmp \
+ --ro /dev/full \
+ --ro /dev/null \
+ --ro /dev/random \
+ --ro /dev/urandom \
+ --ro /dev/zero \
+ --rw /proc \
+ --ro /proc/cpuinfo \
+ --ro /proc/self \
+ --env HOME --env WAYLAND_DISPLAY --env XDG_RUNTIME_DIR \
+ --unix ${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY} \
+ --rw ${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY} \
+ --rw ${HOME}/.cache/mozilla/firefox \
+ --rw ${HOME}/.config/mozilla/firefox \
+ --rw ${HOME}/.config/gtk-3.0 \
+ --rw ${HOME}/.config/glib-2.0/settings \
+ --unrestricted-network \
+ -- firefox
