@@ -1,0 +1,15 @@
+#!/bin/sh
+
+pizauth server
+for i in $(seq 0 50); do
+	pizauth status && break
+	sleep 0.1
+done
+until pizauth show google >/dev/null 2>&1; do
+	sleep 0.5
+done
+echo "Token refreshed."
+island run --profile=mail -- /opt/msmtp/msmtp-runqueue.sh
+island run --profile=mail -- mbsync -a
+pizauth shutdown
+notmuch new --no-hooks
