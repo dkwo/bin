@@ -1,0 +1,8 @@
+#!/bin/sh
+
+feeds="${XDG_DATA_HOME:?}/sfeed/feeds"
+scratch="${XDG_RUNTIME_DIR:?}/feeds-tmp"
+install -d -m 0700 -- "$scratch" || exit 1
+
+TMPDIR="$scratch" island run --profile feeds -- sfeed_update "${XDG_CONFIG_HOME:?}/sfeed/sfeedrc"
+SFEED_URL_FILE="$XDG_DATA_HOME/sfeed/urls" sfeed_curses "$feeds"/* 
